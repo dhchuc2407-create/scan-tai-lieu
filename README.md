@@ -5,3 +5,5 @@
 Mở bằng Safari, bấm Chia sẻ, chọn Thêm vào MH chính.
 
 Nhận chữ dùng [Tesseract.js](https://github.com/naptha/tesseract.js) và dữ liệu tiếng Việt của Tesseract, giấy phép Apache 2.0.
+
+Làm phẳng giấy dùng mạng [UVDoc](https://github.com/tanguymagne/UVDoc) (giấy phép MIT) chạy bằng [TensorFlow.js](https://github.com/tensorflow/tfjs) (giấy phép Apache 2.0). Trọng số đã được nén xuống 8 bit.
