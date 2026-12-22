@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#a9c0ff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#14235f" media="(prefers-color-scheme:dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-v2-180.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>
@@ -29,13 +29,14 @@ radial-gradient(80% 46% at 0% 100%,light-dark(#8aa6ff,#23308f),transparent 74%),
 .glass,.bar>*,.dock,.foot,#strip,#panel,#tools,#folds button,.search,.cell,dialog,#toast,#busy span{background:var(--g);-webkit-backdrop-filter:blur(18px) saturate(1.9) brightness(1.04);backdrop-filter:blur(18px) saturate(1.9) brightness(1.04);
 box-shadow:inset 0 1.5px 1px -.5px var(--hi),inset 1.5px 0 1px -1px var(--hi),inset 0 -1.5px 1px -.5px var(--lo),inset -1.5px 0 1px -1px var(--lo),inset 0 0 14px var(--lo),0 10px 30px -6px var(--sh),0 1px 3px var(--sh)}
 button,.btn{font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;color:inherit;background:var(--fill);border:0;border-radius:22px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;white-space:nowrap;touch-action:manipulation;position:relative;transition:transform .35s var(--spring),background .2s}
+a.btn{text-decoration:none}
 button:active,.btn:active{transform:scale(.94)}
 button:disabled{opacity:.42}
 .go,.bar>.go{background:linear-gradient(#f5405a,#cf0f2b);color:#fff;box-shadow:inset 0 1.5px 1px -.5px #ffffffb0,inset 0 -1.5px 2px -.5px #ffffff4d,0 6px 18px -4px #cf0f2b80}
 .plain{background:none}
 :focus-visible,.btn:focus-within:has(:focus-visible){outline:3px solid light-dark(#1238d6,#c3d0ff);outline-offset:2px}
 input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:0;cursor:pointer}
-input[type=text],input[type=password],input[type=search],textarea,select{font-family:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:16px;padding:10px 14px;width:100%;min-height:46px}
+input[type=text],input[type=password],input[type=url],input[type=search],textarea,select{font-family:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:16px;padding:10px 14px;width:100%;min-height:46px}
 option{color:#0e1530;background:#fff}
 ::placeholder{color:var(--soft);opacity:1}
 textarea{display:block;resize:none}
@@ -88,10 +89,12 @@ h1{font-size:clamp(34px,8vw,48px);line-height:1.1;margin:0;font-weight:700;lette
 #sel i{position:absolute;right:-14px;bottom:-14px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#8ea8ff,#2450ff 60%);border:3px solid #fff;box-shadow:0 2px 8px #0b174d66}
 .under{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;gap:8px;justify-items:center;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px)*.6);pointer-events:none}
 .under>*{pointer-events:auto;max-width:760px}
-#strip{display:flex;gap:8px;overflow-x:auto;padding:8px;align-items:center;border-radius:22px;max-width:min(760px,100%);scrollbar-width:none}
+#strip{position:relative;display:flex;gap:8px;overflow-x:auto;padding:8px;align-items:center;border-radius:22px;max-width:min(760px,100%);scrollbar-width:none}
 #strip button,#strip .btn{flex:none;padding:0;width:48px;min-height:0;height:60px;border-radius:14px;overflow:hidden}
 #strip button{border-radius:10px;background:#fff}#strip button[aria-current=true]{outline:3px solid var(--blue);outline-offset:0}
 #strip img{width:100%;height:100%;object-fit:cover}
+#strip button i{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);min-width:20px;height:18px;padding:0 5px;border-radius:9px;background:#0b174dc7;color:#fff;font:600 12px/18px system-ui;font-style:normal;text-align:center}
+#strip button[aria-current=true] i{background:var(--blue)}
 #panel{background:var(--g2);padding:14px;display:grid;gap:10px;max-height:42vh;overflow-y:auto;width:100%;border-radius:var(--r)}
 .row{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:3px;margin:-3px;scrollbar-width:none}
 .row>*{flex:none}
@@ -134,7 +137,7 @@ label.f{display:grid;gap:5px;font-size:15px;font-weight:500}
 
 <main id="home" class="view">
   <header><div>
-    <div class="top"><h1>Scan tài liệu</h1><claude-share style="--claude-color:var(--ink);--claude-background:var(--g);--claude-radius:22px"></claude-share></div>
+    <div class="top"><h1>Scan tài liệu</h1><button id="drv" aria-label="Google Drive" class="glass" style="margin-left:auto"><svg class="i"><use href="#i-drv"/></svg>Drive</button><claude-share style="--claude-color:var(--ink);--claude-background:var(--g);--claude-radius:22px"></claude-share></div>
     <p>Chụp giấy tờ, máy tự làm phẳng và làm rõ chữ. Thêm logo, ghi chú, chữ ký rồi xuất PDF.</p>
     <label class="search"><svg class="i"><use href="#i-find"/></svg><input id="q" type="search" placeholder="Tìm tên, nhãn, chữ trong ảnh" aria-label="Tìm tài liệu"></label>
   </div></header>
@@ -179,7 +182,8 @@ label.f{display:grid;gap:5px;font-size:15px;font-weight:500}
   <div id="xb" class="g" hidden><div class="fr"><input id="xw" type="password" autocomplete="new-password" maxlength="32" placeholder="Mật khẩu mở tệp" aria-label="Mật khẩu mở tệp"><button id="xs2">Hiện</button></div>
   <p class="hint">Nên dùng từ 8 ký tự, không dấu. App không lưu mật khẩu nên quên là không mở lại được tệp này. Ảnh JPG không có mật khẩu.</p></div></div></details>
   <p id="xi" class="hint" role="status"></p>
-  <div class="end"><button id="xX">Đóng</button><button id="xj">Lưu ảnh trang này</button><button id="xp" class="go">Lưu PDF</button></div></div></dialog>
+  <div id="xd" class="g" style="gap:8px"></div>
+  <div class="end"><button id="xX">Đóng</button><button id="xg">Lưu lên Drive</button><button id="xj">Lưu ảnh trang này</button><button id="xp" class="go">Lưu PDF</button></div></div></dialog>
 
 <dialog id="infoD"><h2>Thông tin tài liệu</h2><div class="g">
   <label class="f">Tên<input id="in" type="text"></label>
@@ -200,6 +204,18 @@ label.f{display:grid;gap:5px;font-size:15px;font-weight:500}
   <label class="f">Dấu chìm, để trống nếu không cần<input id="kw" type="text" maxlength="120" placeholder="Chỉ dùng để mở tài khoản, 22/12"></label>
   <div class="end"><button id="kX">Huỷ</button><button id="kOK" class="go">Tạo trang A4</button></div></div></dialog>
 
+<dialog id="drvD"><h2>Google Drive</h2>
+  <div id="d0" class="g"><label class="f">1. Dán link thư mục Drive<input id="dl" type="url" inputmode="url" autocomplete="off" placeholder="https://drive.google.com/drive/folders/…"></label>
+  <div class="g" style="gap:8px"><b>2. Cài cầu nối, chỉ làm một lần</b><p class="hint">Google chỉ nhận tệp tải lên từ người đã đăng nhập, link chia sẻ thôi chưa đủ. Cầu nối là đoạn mã chạy trong tài khoản Google của chính bạn. Làm trên máy tính sẽ dễ hơn.</p>
+  <div class="row" style="flex-wrap:wrap"><button id="dC">Chép mã</button><a class="btn" href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">Mở Google Apps Script</a></div>
+  <ol class="hint" style="padding-left:20px;display:grid;gap:6px"><li>Xoá mã có sẵn, dán mã vừa chép, bấm Lưu.</li><li>Bấm Triển khai, Tuỳ chọn triển khai mới, chọn loại Ứng dụng web.</li><li>Thực thi bằng: Tôi. Người có quyền truy cập: Bất kỳ ai. Bấm Triển khai.</li><li>Cho phép truy cập. Nếu Google báo ứng dụng chưa xác minh, bấm Nâng cao rồi Đi tới dự án. Đây là mã của bạn.</li><li>Chép URL ứng dụng web, kết thúc bằng /exec.</li></ol></div>
+  <label class="f">3. Dán URL ứng dụng web hoặc mã kết nối<input id="du" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label></div>
+  <div id="d1" class="g" hidden><p style="margin:0">Đang nối với thư mục <b id="dn"></b></p><div id="df" class="g" style="gap:8px"></div>
+  <details><summary>Cài đặt kết nối</summary><div class="g"><label class="f">Đổi sang thư mục khác<input id="dl2" type="url" inputmode="url" autocomplete="off" placeholder="Dán link thư mục mới"></label><div class="row" style="flex-wrap:wrap"><button id="dM">Đổi thư mục</button><button id="dK">Chép mã kết nối cho máy khác</button><button id="dR">Ngắt kết nối</button></div>
+  <p class="hint">Mã kết nối mở được Drive của bạn qua cầu nối này, đừng gửi cho người khác.</p></div></details></div>
+  <p id="di" class="hint" role="status" style="margin:14px 0"></p>
+  <div class="end"><button id="dX">Đóng</button><button id="dL" hidden>Tải lại</button><button id="dOK" class="go">Kết nối</button></div></dialog>
+
 <dialog id="bakD"><h2>Sao lưu và khôi phục</h2><div class="g">
   <p style="margin:0">Bản sao lưu gồm mọi tài liệu, logo, chữ ký và thư mục. Lưu tệp vào iCloud Drive hoặc gửi cho chính mình để không mất khi đổi máy hay xoá trình duyệt.</p>
   <p class="hint">Tệp này chứa cả ảnh gốc, kể cả phần đã che. Đừng gửi cho người khác.</p>
@@ -213,7 +229,9 @@ label.f{display:grid;gap:5px;font-size:15px;font-weight:500}
   <p style="margin:0"><b>Nhận chữ.</b> Mục Chữ đọc tiếng Việt trong ảnh để tìm, sao chép và đưa vào PDF. Hãy so lại với bản gốc vì máy có thể đọc sai.</p>
   <p style="margin:0"><b>Che.</b> Kéo ngón tay qua chỗ cần che. Khi xuất, phần bị che được tô kín và không khôi phục được từ tệp PDF hay ảnh.</p>
   <p style="margin:0"><b>Gộp và tách.</b> Bấm dấu ba chấm trên tài liệu để gộp. Mở mục Trang để tách. Nút Nhập nhận cả ảnh và PDF.</p>
-  <p style="margin:0"><b>Riêng tư.</b> Ảnh được xử lý và lưu ngay trong trình duyệt của máy này, không gửi lên máy chủ. Xoá dữ liệu trình duyệt sẽ mất tài liệu, nên hãy dùng mục Sao lưu thường xuyên.</p>
+  <p style="margin:0"><b>Chuyển trang.</b> Vuốt trái, phải trên trang giấy, hoặc chạm vào số trang bên dưới.</p>
+  <p style="margin:0"><b>Google Drive.</b> Nút Drive ở đầu trang để nối một thư mục, rồi tải lên từ mục Xuất.</p>
+  <p style="margin:0"><b>Riêng tư.</b> Ảnh được xử lý và lưu ngay trong trình duyệt của máy này, chỉ lên Drive khi bạn bấm Lưu lên Drive. Xoá dữ liệu trình duyệt sẽ mất tài liệu, nên hãy dùng mục Sao lưu thường xuyên.</p>
   <div class="end"><button id="hX" class="go">Đã hiểu</button></div></div></dialog>
 
 <div id="toast" role="status" hidden></div><div id="busy" role="status" hidden><span id="busyT">Đang xử lý…</span></div>
@@ -238,6 +256,7 @@ label.f{display:grid;gap:5px;font-size:15px;font-weight:500}
 <symbol id="i-hide" viewBox="0 0 24 24"><path d="M3 6h18M3 18h11"/><rect x="3" y="9.500" width="18" height="5" fill="currentColor"/></symbol>
 <symbol id="i-dots" viewBox="0 0 24 24"><path d="M6 12v.1M12 12v.1M18 12v.1" stroke-width="3"/></symbol>
 <symbol id="i-flat" viewBox="0 0 24 24"><path d="M3 5c4-3 6 3 9 1s5-3 9-1M3 13h18M3 19h18"/></symbol>
+<symbol id="i-drv" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 16.500v-6M9.500 13l2.500-2.500 2.500 2.500"/></symbol>
 <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 </defs></svg>
@@ -532,7 +551,7 @@ $('cFull').onclick=()=>{cropJob.q=full(cropJob.src);cropJob.out=null;cropJob.own
 $('cRot').onclick=()=>{const j=cropJob,s=j.src,c=mk(s.height,s.width),x=ctx2(c);x.translate(c.width,0);x.rotate(Math.PI/2);x.drawImage(s,0,0);const r=p=>[s.height-p[1],p[0]];j.q=[r(j.q[3]),r(j.q[0]),r(j.q[1]),r(j.q[2])];j.src=c;j.out=null;j.own=true;j.turn=((j.turn||0)+1)%4;drawCrop()};
 
 /* ---------- trang và lớp phủ ---------- */
-async function loadPage(){const p=page();if(!p)return;const m=await loadImg(await getBlob(p.o));if(page()!==p)return freeImg(m);freeImg(bmp);bmp=m;view={z:1,x:0,y:0};draw()}
+async function loadPage(){const p=page();if(!p)return;const m=await loadImg(await getBlob(p.o));if(page()!==p)return freeImg(m);freeImg(bmp);bmp=m;view={z:1,x:0,y:0};slide=0;draw()}
 function wrap(x,t,max){const o=[];for(const l of t.split('\n')){let c='';for(const w of l.split(' ')){const n=c?c+' '+w:w;if(c&&x.measureText(n).width>max){o.push(c);c=w}else c=n}o.push(c)}return o}
 function box(i,W,H){ // khung của lớp phủ theo pixel
   let w=i.s*W,h;if(i.k==='che')h=i.hh*H;else if(i.a){const m=assets.get(i.a);h=m?w*m.naturalHeight/m.naturalWidth:w}
@@ -552,34 +571,41 @@ const room=v=>{const b=$(v).getBoundingClientRect(),t=$(v).querySelector('.bar')
 let geo={x:0,y:0,w:1,h:1},mid=[0,0];
 function draw(){cancelAnimationFrame(drawQ);drawQ=requestAnimationFrame(()=>{const p=page();if(!p||!bmp||$('edit').hidden)return;const b=room('edit'),r=Math.min(devicePixelRatio||1,3),c=$('ec'),cw=Math.round(b.W*r),chh=Math.round(b.H*r);if(c.width!==cw||c.height!==chh){c.width=cw;c.height=chh}
   const k=Math.min((b.W-32)/p.w,(b.h-28)/p.h)*view.z,w=p.w*k,h=p.h*k,lx=Math.max(0,(w-b.W)/2+16),ly=Math.max(0,(h-b.h)/2+16);view.x=clamp(view.x,-lx,lx);view.y=clamp(view.y,-ly,ly);
-  mid=[b.W/2,b.y+b.h/2];geo={x:mid[0]-w/2+view.x,y:mid[1]-h/2+view.y,w,h};const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,b.W,b.H);x.save();x.shadowColor='#0b174d66';x.shadowBlur=26*r;x.shadowOffsetY=10*r;x.fillStyle='#fff';x.fillRect(geo.x,geo.y,w,h);x.restore();x.imageSmoothingQuality='high';x.drawImage(bmp,geo.x,geo.y,w,h);
+  mid=[b.W/2,b.y+b.h/2];geo={x:mid[0]-w/2+view.x+slide,y:mid[1]-h/2+view.y,w,h};const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,b.W,b.H);x.save();x.shadowColor='#0b174d66';x.shadowBlur=26*r;x.shadowOffsetY=10*r;x.fillStyle='#fff';x.fillRect(geo.x,geo.y,w,h);x.restore();x.imageSmoothingQuality='high';x.drawImage(bmp,geo.x,geo.y,w,h);
   x.save();x.translate(geo.x,geo.y);x.beginPath();x.rect(0,0,w,h);x.clip();p.items.forEach(i=>drawItem(x,w,h,i));x.restore();
+  if(slide){const o=doc.pages[pi+(slide<0?1:-1)];if(o){const f=Math.min((b.W-32)/o.w,(b.h-28)/o.h),ow=o.w*f,oh=o.h*f,X=mid[0]-ow/2+slide+(slide<0?b.W:-b.W),Y=mid[1]-oh/2,m=side.get(o.id);x.fillStyle='#fff';x.fillRect(X,Y,ow,oh);if(m){x.save();x.translate(X,Y);x.beginPath();x.rect(0,0,ow,oh);x.clip();x.drawImage(m,0,0,ow,oh);o.items.forEach(i=>drawItem(x,ow,oh,i));x.restore()}}}
   const i=item(),s=$('sel'),wm=i?.k==='wm';s.hidden=!i||wm;if(i&&!wm){const q=box(i,w,h);Object.assign(s.style,{left:geo.x+i.x*w-q.w/2-4+'px',top:geo.y+i.y*h-q.h/2-4+'px',width:q.w+8+'px',height:q.h+8+'px'})}})}
 new ResizeObserver(()=>{draw();if(cropJob&&!$('crop').hidden)drawCrop()}).observe(document.body);
 const es=$('es'),eo=new ResizeObserver(()=>draw());eo.observe(es);eo.observe($('eu'));
-const pts=new Map;let g=null,tap=0;
+const pts=new Map;let g=null,tap=0,slide=0,slideQ=0;
+// trang kề bên được nạp sẵn khi bắt đầu vuốt, vẽ cạnh trang hiện tại rồi giao lại cho loadPage nên không nháy
+const side=new Map;const dropSide=()=>{for(const m of side.values())freeImg(m);side.clear()};
+async function readySide(){const d=doc,at=pi;for(const n of[at-1,at+1]){const p=d.pages[n];if(!p||side.has(p.id))continue;side.set(p.id,null);try{const m=await loadImg(await getBlob(p.o));if(doc===d&&side.has(p.id)&&!side.get(p.id)){side.set(p.id,m);draw()}else freeImg(m)}catch{side.delete(p.id)}}}
+function glide(to,end){cancelAnimationFrame(slideQ);const from=slide,t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:240,step=t=>{const k=clamp((t-t0)/D,0,1),e=1-(1-k)**3;slide=from+(to-from)*e;draw();if(k<1)slideQ=requestAnimationFrame(step);else end?.()};slideQ=requestAnimationFrame(step)}
+async function goPage(n){if(!doc?.pages[n]||n===pi)return;flush();const p=doc.pages[n],m=side.get(p.id);sel=null;pi=n;if(m){side.delete(p.id);freeImg(bmp);bmp=m;view={z:1,x:0,y:0}}else await loadPage();slide=0;dropSide();ui()}
+function turn(n){const W=room('edit').W;if(!doc?.pages[n]||turn.on)return glide(0);turn.on=true;const d=doc;glide(n>pi?-W:W,async()=>{try{if(doc===d)await goPage(n)}catch(e){console.error(e)}finally{slide=0;turn.on=false;draw()}})}
 const loc=e=>{const b=es.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
 const hit=(x,y)=>[...page().items].reverse().find(i=>{if(tool==='che'&&i.k!=='che')return;const b=box(i,geo.w,geo.h);return b&&Math.abs(x-geo.x-i.x*geo.w)<Math.max(b.w/2,20)+4&&Math.abs(y-geo.y-i.y*geo.h)<Math.max(b.h/2,20)+4});
-es.onpointerdown=e=>{if(!page())return;es.setPointerCapture(e.pointerId);const p=loc(e);pts.set(e.pointerId,p);
-  if(pts.size===2){if(g?.t==='ink'||g?.t==='box'){page().items.pop();stack.pop();if(g.t==='box')sel=null}const[a,b]=[...pts.values()],i=item()?.k==='wm'?null:item();g={t:'pinch',d:dist(a,b)||1,i:i&&{...i},z:view.z,vx:view.x,vy:view.y,m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};if(i)mark();return}
+es.onpointerdown=e=>{if(!page()||turn.on)return;es.setPointerCapture(e.pointerId);const p=loc(e);pts.set(e.pointerId,p);
+  if(pts.size===2){if(slide)glide(0);if(g?.t==='ink'||g?.t==='box'){page().items.pop();stack.pop();if(g.t==='box')sel=null}const[a,b]=[...pts.values()],i=item()?.k==='wm'?null:item();g={t:'pinch',d:dist(a,b)||1,i:i&&{...i},z:view.z,vx:view.x,vy:view.y,m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};if(i)mark();return}
   if(pts.size>2)return;
   if(tool==='but'){mark();const it={id:uid(),k:'ink',hl:pen.hl,c:pen.c,lw:pen.hl?.022:.004,p:[[(p[0]-geo.x)/geo.w,(p[1]-geo.y)/geo.h]]};page().items.push(it);g={t:'ink',it};draw();return}
   const i=item();if(i&&i.k!=='wm'){const b=box(i,geo.w,geo.h),cx=geo.x+i.x*geo.w+b.w/2+4,cy=geo.y+i.y*geo.h+b.h/2+4;if(dist(p,[cx,cy])<26){g={t:'size',i:{...i},p,m:0};return}}
   const n=hit(...p);if(n){if(sel!==n.id){sel=n.id;tool=n.k==='note'?'note':n.k;ui()}g={t:'move',i:{...n},p,m:0};return}
   if(tool==='che'){mark();const x=clamp((p[0]-geo.x)/geo.w,0,1),y=clamp((p[1]-geo.y)/geo.h,0,1),it={id:uid(),g:uid(),k:'che',c:'#000000',x,y,s:0,hh:0};page().items.push(it);sel=null;g={t:'box',it,o:[x,y]};return}
   const now=Date.now();if(now-tap<300){view=view.z>1?{z:1,x:0,y:0}:{z:2.5,x:-(p[0]-mid[0])*2.5,y:-(p[1]-mid[1])*2.5};draw();tap=0}else tap=now;
-  g={t:'pan',p,vx:view.x,vy:view.y,m:0};if(sel){sel=null;ui()}};
+  g={t:'pan',p,vx:view.x,vy:view.y,m:0,t0:e.timeStamp};if(sel){sel=null;ui()}};
 es.onpointermove=e=>{if(!pts.has(e.pointerId)||!g)return;const p=loc(e);pts.set(e.pointerId,p);
   if(g.t==='pinch'){if(pts.size<2)return;const[a,b]=[...pts.values()],f=dist(a,b)/g.d;if(g.i){const i=item();if(i)scale(i,g.i,f)}else{view.z=clamp(g.z*f,1,6);const r=view.z/g.z,[cx,cy]=mid,m=[(a[0]+b[0])/2,(a[1]+b[1])/2];view.x=m[0]-cx-(g.m[0]-cx-g.vx)*r;view.y=m[1]-cy-(g.m[1]-cy-g.vy)*r}draw();return}
   if(g.t==='ink'){g.it.p.push([+((p[0]-geo.x)/geo.w).toFixed(4),+((p[1]-geo.y)/geo.h).toFixed(4)]);draw();return}
   if(g.t==='box'){const x=clamp((p[0]-geo.x)/geo.w,0,1),y=clamp((p[1]-geo.y)/geo.h,0,1);Object.assign(g.it,{x:(x+g.o[0])/2,y:(y+g.o[1])/2,s:Math.abs(x-g.o[0]),hh:Math.abs(y-g.o[1])});draw();return}
   if(!g.p)return;const dx=p[0]-g.p[0],dy=p[1]-g.p[1];if(!g.m){if(Math.hypot(dx,dy)<4)return;g.m=1;if(g.t!=='pan')mark()}
-  if(g.t==='pan'){view.x=g.vx+dx;view.y=g.vy+dy}
+  if(g.t==='pan'){if(view.z<=1.01&&doc.pages.length>1){if(!g.w){g.w=Math.abs(dx)>Math.abs(dy)?'x':'y';if(g.w==='x')readySide()}if(g.w==='x'){cancelAnimationFrame(slideQ);slide=doc.pages[pi+(dx<0?1:-1)]?dx:dx/4}}else{view.x=g.vx+dx;view.y=g.vy+dy}}
   const i=item();if(g.t==='move'&&i){i.x=clamp(g.i.x+dx/geo.w,0,1);i.y=clamp(g.i.y+dy/geo.h,0,1)}
   if(g.t==='size'&&i){if(i.k==='che'){i.s=clamp(g.i.s+dx/geo.w,.01,1);i.hh=clamp(g.i.hh+dy/geo.h,.006,1);i.x=g.i.x+(i.s-g.i.s)/2;i.y=g.i.y+(i.hh-g.i.hh)/2}else if(i.k==='note'){const w=clamp(g.i.s+dx/geo.w,.1,1);i.s=w;i.x=g.i.x+(w-g.i.s)/2}else{const b=box(g.i,geo.w,geo.h);scale(i,g.i,Math.max(.1,(b.w+dx*2)/b.w))}}
   draw()};
 const scale=(i,o,f)=>{i.s=clamp(o.s*f,i.k==='che'?.01:.04,1.2);if(o.hh)i.hh=clamp(o.hh*f,.006,1);if(o.fs)i.fs=clamp(o.fs*f,.01,.12)};
-es.onpointerup=es.onpointercancel=e=>{if(!pts.delete(e.pointerId))return;if(g?.t==='box'){const b=g.it;if(b.s*geo.w<8&&b.hh*geo.h<8){page().items.pop();stack.pop();$('undo').disabled=!stack.length}else{b.s=Math.max(b.s,.01);b.hh=Math.max(b.hh,.012);sel=b.id}touched();ui()}else if(g&&g.t!=='pan'){touched();syncSliders()}if(!pts.size)g=null;else if(g?.t==='pinch')g={t:'idle'}};
+es.onpointerup=es.onpointercancel=e=>{if(!pts.delete(e.pointerId))return;if(g?.t==='box'){const b=g.it;if(b.s*geo.w<8&&b.hh*geo.h<8){page().items.pop();stack.pop();$('undo').disabled=!stack.length}else{b.s=Math.max(b.s,.01);b.hh=Math.max(b.hh,.012);sel=b.id}touched();ui()}else if(g?.t==='pan'){if(g.w==='x'){const v=slide/Math.max(1,e.timeStamp-g.t0),go=e.type==='pointerup'&&(Math.abs(slide)>room('edit').W*.3||(Math.abs(slide)>24&&Math.abs(v)>.35));turn(go?pi+(slide<0?1:-1):-1)}}else if(g){touched();syncSliders()}if(!pts.size)g=null;else if(g?.t==='pinch')g={t:'idle'}};
 es.addEventListener('wheel',e=>{e.preventDefault();view.z=clamp(view.z*Math.exp(-e.deltaY/400),1,6);draw()},{passive:false});
 function touched(){draw();later();clearTimeout(touched.t);touched.t=setTimeout(flush,350)}
 function flush(){clearTimeout(touched.t);if(!touched.t)return;touched.t=0;const p=page();if(!p||!bmp)return;const c=mk(p.w/4,p.h/4);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);p.th=thumb(c,p);strip()}
@@ -591,9 +617,9 @@ const seg=(k,l,v)=>l.map(([a,b])=>`<button data-k="${k}" data-v="${a}" aria-pres
 const sws=(k,l,v)=>l.map(([a,b])=>`<button class="sw" style="--c:${a}" aria-label="Màu ${b}" data-k="${k}" data-v="${a}" aria-pressed="${a===v}"></button>`).join('');
 const sl=(id,t,v,a,b)=>`<label class="sl">${t}<input type="range" id="${id}" min="${a}" max="${b}" value="${v}"></label>`;
 const imgs=(l,k)=>l.map(a=>`<button class="asset" data-k="${k}" data-v="${esc(a)}" aria-label="Thêm vào trang"><img alt="" src="${esc(assets.get(a)?.src||'')}"></button>`).join('');
-function strip(){$('strip').innerHTML=doc.pages.map((p,n)=>`<button data-p="${n}" aria-label="Trang ${n+1}" aria-current="${n===pi}"><img alt="" src="${esc(p.th)}"></button>`).join('')+`<label class="btn" aria-label="Chụp thêm trang">${ic('cam')}<input id="more" type="file" accept="image/*" capture="environment" aria-label="Chụp thêm trang"></label><label class="btn" aria-label="Thêm ảnh hoặc PDF">${ic('plus')}<input id="more2" type="file" accept="image/*,application/pdf" multiple aria-label="Thêm ảnh hoặc PDF"></label>`}
+function strip(){$('strip').innerHTML=doc.pages.map((p,n)=>`<button data-p="${n}" aria-label="Trang ${n+1}" aria-current="${n===pi}"><img alt="" src="${esc(p.th)}"><i>${n+1}</i></button>`).join('')+`<label class="btn" aria-label="Chụp thêm trang">${ic('cam')}<input id="more" type="file" accept="image/*" capture="environment" aria-label="Chụp thêm trang"></label><label class="btn" aria-label="Thêm ảnh hoặc PDF">${ic('plus')}<input id="more2" type="file" accept="image/*,application/pdf" multiple aria-label="Thêm ảnh hoặc PDF"></label>`;const c=$('strip').querySelector('[aria-current=true]');if(c)$('strip').scrollLeft=c.offsetLeft-($('strip').clientWidth-c.offsetWidth)/2}
 $('strip').onchange=e=>{const f=[...e.target.files];e.target.value='';take(f)};
-$('strip').onclick=async e=>{const b=e.target.closest('[data-p]');if(b){flush();pi=+b.dataset.p;sel=null;await loadPage();ui()}};
+$('strip').onclick=async e=>{const b=e.target.closest('[data-p]');if(b&&!turn.on)await goPage(+b.dataset.p)};
 function ui(){if(!doc)return;strip();const p=page(),i=item(),P=$('panel');const tx0=$('tools').scrollLeft;$('tools').innerHTML=TOOLS.map(([k,n,t])=>`<button data-t="${k}" aria-pressed="${k===tool}">${ic(n)}${t}</button>`).join('');
   let h='';const all='<button data-k="all">Đặt lên mọi trang</button>',rm='<button data-k="rm">Xoá</button>';
   if(tool==='phang')h=p.card?'<p class="hint">Trang CCCD đã được nắn thẳng sẵn.</p>':`<div class="row">${seg('fl',[['1','Làm phẳng'],['0','Giữ nguyên']],p.g&&p.flat?'1':'0')}${doc.pages.length>1?'<button data-k="flall">Làm phẳng mọi trang</button>':''}</div><label class="c"><input id="af" type="checkbox" ${brand.flat?'checked':''}>Tự làm phẳng trang mới</label><p class="hint">${p.g&&p.flat?'Đã kéo thẳng chỗ cong và lấp góc quăn bằng màu giấy.':p.even?'Trang này vốn đã phẳng nên không cần chỉnh.':'Dùng khi giấy cong, có nếp gấp hoặc quăn góc.'}</p>`;
@@ -657,9 +683,9 @@ $('panel').oninput=e=>{const i=item(),t=e.target,v=+t.value;if(['lv','lg','oa','
 $('panel').onchange=async e=>{sm=false;const t=e.target,p=page();if(t.id==='af'){brand.flat=t.checked;saveBrand();return}if(t.id==='an'){brand.auto=t.checked;saveBrand();return}if(t.id==='oa'){brand.ocr=t.checked;saveBrand();return}if(t.id==='lv'){mark();p.lv=+t.value;await busy(()=>reproc(p));await loadPage();save();ui()}
   if(t.id==='lg'){const f=t.files[0];if(!f)return;const id=await busy(async()=>{const m=await loadImg(f),w=m.naturalWidth||600,h=m.naturalHeight||600,k=Math.min(1,900/Math.max(w,h)),c=mk(w*k,h*k);c.getContext('2d').drawImage(m,0,0,c.width,c.height);freeImg(m);return addAsset(await toBlob(c,'image/png'))});if(!id)return;brand.logos=[id,...brand.logos].slice(0,8);saveBrand();const o=addItem({k:'logo',a:id,s:.2});place(o,1,0);touched()}};
 async function undo(){const s=stack.pop();if(!s||!doc)return;const o=JSON.parse(s),was=doc.pages;doc.pages=o.p;for(const p of doc.pages){const w=was.find(z=>z.id===p.id);if(w?.txt&&!p.txt&&w.s===p.s&&!!(w.g&&w.flat)===!!(p.g&&p.flat)&&JSON.stringify(w.q)===JSON.stringify(p.q))p.txt=w.txt}pi=clamp(o.pi,0,doc.pages.length-1);sel=null;$('undo').disabled=!stack.length;await loadPage();save();ui()}
-$('undo').onclick=undo;addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='z'&&doc&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();undo()}});
+$('undo').onclick=undo;addEventListener('keydown',e=>{if(doc&&!$('edit').hidden&&!document.querySelector('dialog[open]')&&/^Arrow(Left|Right)$/.test(e.key)&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){const n=pi+(e.key==='ArrowLeft'?-1:1);if(doc.pages[n]&&!turn.on){readySide();turn(n)}return}if((e.metaKey||e.ctrlKey)&&e.key==='z'&&doc&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();undo()}});
 $('name').oninput=()=>{doc.an=false;doc.name=$('name').value.trim()||'Tài liệu chưa đặt tên';later()};
-$('back').onclick=()=>{flush();save();home()};
+$('back').onclick=()=>{dropSide();slide=0;flush();save();home()};
 
 /* ---------- chữ ký ---------- */
 let sp=[],spC=COL[0][0];
@@ -698,20 +724,94 @@ async function pdf(pages,title,a4,pw){const L=pw?lock(pw):null,asc=s=>Uint8Array
     obj(n,`<</Type/Font/Subtype/Type0/BaseFont/ScanText/Encoding/Identity-H/DescendantFonts[${n+1} 0 R]/ToUnicode ${n+3} 0 R>>`);obj(n+1,`<</Type/Font/Subtype/CIDFontType2/BaseFont/ScanText/CIDSystemInfo<</Registry${await str(n+1,asc('Adobe'))}/Ordering${await str(n+1,asc('Identity'))}/Supplement 0>>/FontDescriptor ${n+2} 0 R/DW 500/CIDToGIDMap/Identity>>`);obj(n+2,'<</Type/FontDescriptor/FontName/ScanText/Flags 5/FontBBox[0 -200 500 900]/ItalicAngle 0/Ascent 900/Descent -200/CapHeight 700/StemV 80>>');await strm(n+3,'',asc(m))}
   const en=off.length;if(L)obj(en,L.dict);const x=len,N=off.length;w(`xref\n0 ${N}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${N}/Root 1 0 R/Info 3 0 R${L?`/Encrypt ${en} 0 R/ID[<${hx(L.id)}><${hx(L.id)}>]`:''}>>\nstartxref\n${x}\n%%EOF`);return new Blob(out,{type:'application/pdf'})}
 const fname=()=>doc.name.replace(/[\\/:*?"<>|]+/g,'-').slice(0,80);
-async function rebuild(){const n=++bn;built=null;$('xp').disabled=$('xj').disabled=true;const pw=$('xe').checked?$('xw').value:null;if(pw!==null&&!/^[\x21-\x7e]{4,32}$/.test(pw)){$('xi').textContent=pw?'Mật khẩu cần từ 4 ký tự, chỉ gồm chữ không dấu, số và ký hiệu, không có khoảng trắng.':'Nhập mật khẩu để tạo PDF.';return}
+async function rebuild(){const n=++bn;built=null;$('xp').disabled=$('xj').disabled=$('xg').disabled=true;const pw=$('xe').checked?$('xw').value:null;if(pw!==null&&!/^[\x21-\x7e]{4,32}$/.test(pw)){$('xi').textContent=pw?'Mật khẩu cần từ 4 ký tự, chỉ gồm chữ không dấu, số và ký hiệu, không có khoảng trắng.':'Nhập mật khẩu để tạo PDF.';return}
   try{const L=[];let one;for(const[i,p]of doc.pages.entries()){$('xi').textContent=`Đang tạo PDF, trang ${i+1}/${doc.pages.length}`;const r=await flat(p,i,doc.pages.length,$('xq').value);if(n!==bn)return;if(i===pi)one=r.b;L.push({w:r.w,h:r.h,t:words(p),d:new Uint8Array(await r.b.arrayBuffer())})}
-  if(n!==bn)return;const file=await pdf(L,doc.name,$('xs').value==='a4',pw);if(n!==bn)return;built={pdf:file,jpg:one};const mb=built.pdf.size/1048576;$('xi').textContent=`${pw?'PDF có mật khẩu, ':''}${L.length} trang, ${mb<1?Math.ceil(mb*1024)+' KB':mb.toFixed(1).replace('.',',')+' MB'}`;$('xp').disabled=$('xj').disabled=false}catch(e){console.error(e);if(n===bn)$('xi').textContent='Chưa tạo được PDF. Đóng bảng này rồi thử lại.'}}
-let xt=0;$('exp').onclick=()=>{flush();save();$('xf').value=brand.foot;$('xn').checked=brand.num;$('xe').checked=false;$('xb').hidden=true;$('xw').value='';$('xw').type='password';$('xs2').textContent='Hiện';$('expD').querySelector('details').open=false;$('expD').showModal();rebuild()};
+  if(n!==bn)return;const file=await pdf(L,doc.name,$('xs').value==='a4',pw);if(n!==bn)return;built={pdf:file,jpg:one};const mb=built.pdf.size/1048576;$('xi').textContent=`${pw?'PDF có mật khẩu, ':''}${L.length} trang, ${mb<1?Math.ceil(mb*1024)+' KB':mb.toFixed(1).replace('.',',')+' MB'}`;$('xp').disabled=$('xj').disabled=$('xg').disabled=false}catch(e){console.error(e);if(n===bn)$('xi').textContent='Chưa tạo được PDF. Đóng bảng này rồi thử lại.'}}
+let xt=0;$('exp').onclick=()=>{flush();save();$('xf').value=brand.foot;$('xn').checked=brand.num;$('xe').checked=false;$('xb').hidden=true;$('xw').value='';$('xw').type='password';$('xs2').textContent='Hiện';$('expD').querySelector('details').open=false;placeUI();$('xg').hidden=inClaude;$('expD').showModal();rebuild()};
 // gõ tới đâu huỷ bản cũ tới đó, để không bao giờ lưu nhầm PDF chưa có mật khẩu
-$('expD').oninput=()=>{bn++;built=null;$('xp').disabled=$('xj').disabled=true;$('xb').hidden=!$('xe').checked;if(!$('xe').checked)$('xw').value='';brand.foot=$('xf').value.trim();brand.num=$('xn').checked;clearTimeout(xt);xt=setTimeout(()=>{saveBrand();rebuild()},450)};
+$('expD').oninput=e=>{if(e.target.id==='xk'){brand.dl=e.target.checked;saveBrand();return}bn++;built=null;$('xp').disabled=$('xj').disabled=$('xg').disabled=true;$('xb').hidden=!$('xe').checked;if(!$('xe').checked)$('xw').value='';brand.foot=$('xf').value.trim();brand.num=$('xn').checked;clearTimeout(xt);xt=setTimeout(()=>{saveBrand();rebuild()},450)};
 $('xs2').onclick=()=>{const h=$('xw').type==='password';$('xw').type=h?'text':'password';$('xs2').textContent=h?'Ẩn':'Hiện'};
 $('xX').onclick=()=>$('expD').close();$('expD').onclose=()=>{bn++;clearTimeout(xt);built=null;$('xw').value=''};
 let saver;const inClaude=!!window.claude?.use;if(inClaude)window.claude.use('downloads').then(s=>saver=s||null,()=>saver=null);
 async function give(blob,name,msg=s=>{$('xi').textContent=s}){const f=new File([blob],name,{type:blob.type});
+  if(!inClaude&&await toDir(blob,name))return true;
   try{if(inClaude){if(!saver)return void msg('Nơi đang mở trang này chưa cho lưu tệp. Hãy mở bằng Safari rồi bấm lại.');await saver.save({filename:name,data:blob});return true}
-    if(navigator.canShare?.({files:[f]})&&/iP(hone|ad|od)|Android|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>0){await navigator.share({files:[f],title:name});return true}
+    if(!(brand.dl&&ios&&!alone)&&navigator.canShare?.({files:[f]})&&/iP(hone|ad|od)|Android|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>0){await navigator.share({files:[f],title:name});return true}
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);return true}
   catch(e){if(e.name!=='AbortError'&&e.code!=='declined'){console.error(e);msg(e.code==='rate_limited'?'Bấm hơi nhanh, chờ vài giây rồi thử lại.':'Tệp chưa được lưu. Bấm lại để thử lần nữa.')}}}
+// ---------- nơi lưu trên máy
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),alone=navigator.standalone||matchMedia('(display-mode:standalone)').matches;let dirH=null;
+async function toDir(blob,name){if(!dirH)return false;try{if(await dirH.requestPermission({mode:'readwrite'})!=='granted')return false;const[,a,x]=name.match(/^(.*?)(\.[^.]*)?$/);let f=name;for(let i=2;i<999;i++){try{await dirH.getFileHandle(f)}catch(e){if(e.name==='NotFoundError')break;throw e}f=`${a} (${i})${x||''}`}const w=await(await dirH.getFileHandle(f,{create:true})).createWritable();await w.write(blob);await w.close();toast(`Đã lưu “${f}” vào thư mục ${dirH.name}.`);return true}catch(e){console.error(e);toast('Không ghi được vào thư mục đã chọn, chuyển sang cách lưu thường.');return false}}
+function placeUI(){const b=$('xd');if(inClaude){b.innerHTML='';return}if(window.showDirectoryPicker){b.innerHTML=`<div class="row" style="flex-wrap:wrap;align-items:center"><button id="xh">${dirH?'Đổi thư mục lưu':'Chọn thư mục lưu trên máy'}</button>${dirH?'<button id="xh0">Bỏ</button>':''}</div>${dirH?`<p class="hint">Tệp được lưu thẳng vào thư mục ${esc(dirH.name)}.</p>`:''}`;$('xh').onclick=async()=>{try{dirH=await window.showDirectoryPicker({id:'scan',mode:'readwrite'});await put('set','dir',dirH)}catch(e){if(e.name!=='AbortError')console.error(e)}placeUI()};if(dirH)$('xh0').onclick=async()=>{dirH=null;await del('set','dir');placeUI()}}
+  else if(ios&&!alone){b.innerHTML=`<label class="c"><input id="xk" type="checkbox" ${brand.dl?'checked':''}>Lưu thẳng vào thư mục tải về của Safari</label><p class="hint">Đổi thư mục này trong Cài đặt của iPhone, Ứng dụng, Safari, Tải về.</p>`}
+  else b.innerHTML=ios?'<p class="hint">Bấm Lưu PDF rồi chọn Lưu vào Tệp để chọn thư mục.</p>':''}
+// ---------- Google Drive qua cầu nối Apps Script của chính người dùng
+let drv=null,dKey='';const dMsg=t=>{$('di').textContent=t},DMAX=35*1048576;
+const folderId=u=>(u.match(/\/folders\/([\w-]{10,})/)||u.match(/[?&]id=([\w-]{10,})/)||u.match(/^([\w-]{20,})$/)||[])[1]||'';
+const bridge=k=>`// Cầu nối Scan tài liệu với Google Drive. Không chia sẻ mã này.
+const KEY = '${k}';
+function doPost(e) {
+  let r;
+  try {
+    const q = JSON.parse(e.postData.contents);
+    if (q.key !== KEY) throw new Error('KEY');
+    const dir = DriveApp.getFolderById(q.dir);
+    if (q.op === 'ping') r = { name: dir.getName() };
+    else if (q.op === 'list') {
+      const it = dir.getFiles(), a = [];
+      while (it.hasNext() && a.length < 500) {
+        const f = it.next();
+        if (f.getMimeType().indexOf('application/vnd.google-apps') !== 0)
+          a.push({ id: f.getId(), name: f.getName(), type: f.getMimeType(), size: f.getSize(), t: f.getLastUpdated().getTime() });
+      }
+      r = { name: dir.getName(), files: a.sort((x, y) => y.t - x.t).slice(0, 100) };
+    } else if (q.op === 'put') {
+      let name = q.name;
+      const m = name.match(/^(.*?)(\\.[^.]*)?$/);
+      for (let i = 2; dir.getFilesByName(name).hasNext(); i++) name = m[1] + ' (' + i + ')' + (m[2] || '');
+      const f = dir.createFile(Utilities.newBlob(Utilities.base64Decode(q.data), q.type, name));
+      r = { id: f.getId(), name: name };
+    } else if (q.op === 'get') {
+      const f = DriveApp.getFileById(q.id), p = f.getParents();
+      let ok = false;
+      while (p.hasNext()) if (p.next().getId() === dir.getId()) ok = true;
+      if (!ok) throw new Error('FILE');
+      if (f.getSize() > 35 * 1048576) throw new Error('SIZE');
+      const b = f.getBlob();
+      r = { name: f.getName(), type: b.getContentType(), data: Utilities.base64Encode(b.getBytes()) };
+    } else throw new Error('OP');
+    r.ok = true;
+  } catch (x) {
+    r = { ok: false, error: String(x.message || x) };
+  }
+  return ContentService.createTextOutput(JSON.stringify(r)).setMimeType(ContentService.MimeType.JSON);
+}
+`;
+class DErr extends Error{}
+async function dCall(op,more={},c=drv){let t;const a=new AbortController,h=setTimeout(()=>a.abort(),18e4);
+  try{const q=await fetch(c.url,{method:'POST',body:JSON.stringify({key:c.key,dir:c.dir,op,...more}),signal:a.signal,credentials:'omit',redirect:'follow'});t=await q.text()}
+  catch(e){throw new DErr(!navigator.onLine?'Máy đang không có mạng.':e.name==='AbortError'?'Google phản hồi quá lâu. Hãy thử lại.':'Không gọi được cầu nối. Kiểm tra mạng, URL, và mục “Người có quyền truy cập” phải là Bất kỳ ai.')}finally{clearTimeout(h)}
+  let r;try{r=JSON.parse(t)}catch{throw new DErr('Cầu nối chưa trả lời đúng. Kiểm tra đã dán đủ mã, đã triển khai dạng Ứng dụng web và mục “Người có quyền truy cập” là Bất kỳ ai.')}
+  if(!r.ok)throw new DErr(r.error==='KEY'?'Mã trong Apps Script không khớp với máy này. Hãy chép lại mã, dán đè, rồi triển khai phiên bản mới.':r.error==='SIZE'?'Tệp lớn hơn 35 MB nên không tải được qua cầu nối.':'Google báo lỗi: '+String(r.error).slice(0,200));return r}
+const unb=(s,t)=>new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))],{type:t});
+const size=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1).replace('.',',')+' MB';
+async function dRun(b,f){b.disabled=true;try{await f()}catch(e){if(!(e instanceof DErr))console.error(e);dMsg(e instanceof DErr?e.message:'Có lỗi, hãy thử lại.')}finally{b.disabled=false}}
+function dUI(){const on=!!drv;$('d0').hidden=on;$('d1').hidden=!on;$('dL').hidden=!on;$('dOK').hidden=on;if(on)$('dn').textContent=drv.name}
+async function dList(){$('df').innerHTML='';dMsg('Đang tải danh sách…');const r=await dCall('list');drv.name=r.name;put('set','drive',{...drv});dUI();dMsg(r.files.length?'':'Thư mục chưa có tệp nào. Mở một tài liệu, bấm Xuất rồi Lưu lên Drive.');
+  $('df').innerHTML=r.files.map((f,i)=>`<button data-n="${i}" style="justify-content:flex-start;white-space:normal;text-align:left;min-height:56px;padding:8px 16px"><span style="overflow-wrap:anywhere">${esc(f.name)}<br><small style="font-weight:400;color:var(--soft)">${size(f.size)}, ${day(f.t)}</small></span></button>`).join('');
+  $('df').onclick=e=>{const b=e.target.closest('[data-n]');if(b)dRun(b,async()=>{const f=r.files[b.dataset.n];if(f.size>DMAX)throw new DErr('Tệp lớn hơn 35 MB nên không tải được qua cầu nối.');dMsg(`Đang tải ${f.name}…`);const g=await dCall('get',{id:f.id}),blob=unb(g.data,g.type),pic=/^image\/|pdf$/.test(g.type);dMsg('Đã tải xong.');
+    b.nextElementSibling?.matches('.got')||b.insertAdjacentHTML('afterend',`<div class="row got" style="flex-wrap:wrap">${pic?'<button class="go">Mở trong app</button>':''}<button>Lưu về máy</button></div>`);const k=[...b.nextElementSibling.children];k.at(-1).onclick=()=>give(blob,g.name,dMsg);if(pic)k[0].onclick=()=>{$('drvD').close();take([new File([blob],g.name,{type:g.type})])}})}}
+const newKey=()=>[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function openDrive(){if(inClaude){toast('Nối Drive chỉ dùng được ở bản web mở bằng Safari.');return}dUI();dMsg('');$('df').innerHTML='';$('drvD').showModal();if(drv)return dRun($('dL'),dList);dKey=await get('set','dkey')||newKey();await put('set','dkey',dKey)}
+$('drv').onclick=openDrive;$('dX').onclick=()=>$('drvD').close();$('dL').onclick=()=>dRun($('dL'),dList);
+const dCopy=async(t,m)=>{try{await navigator.clipboard.writeText(t);dMsg(m)}catch{dMsg('Máy không cho chép tự động. Hãy thử lại.')}};
+$('dC').onclick=()=>dCopy(bridge(dKey),'Đã chép mã. Mở Google Apps Script rồi dán vào.');
+$('dK').onclick=()=>dCopy(`${drv.url}#k=${drv.key}&d=${drv.dir}`,'Đã chép. Mở app trên máy kia, bấm Drive và dán vào ô số 3.');
+$('dOK').onclick=()=>dRun($('dOK'),async()=>{const[u,h='']=$('du').value.trim().split('#'),q=new URLSearchParams(h),dir=folderId($('dl').value.trim())||q.get('d')||'';if(!dir)throw new DErr('Link thư mục chưa đúng. Hãy chép link từ nút Chia sẻ của thư mục trên Drive.');if(!/^https:\/\/script\.google\.com\/(a\/)?(macros\/)?[\w.\/-]+\/exec$/.test(u))throw new DErr('URL ứng dụng web phải bắt đầu bằng https://script.google.com và kết thúc bằng /exec.');
+  const c={url:u,key:q.get('k')||dKey,dir};dMsg('Đang kết nối…');c.name=(await dCall('ping',{},c)).name;drv=c;await put('set','drive',{...c});$('du').value=$('dl').value='';dUI();await dList()});
+$('dM').onclick=()=>dRun($('dM'),async()=>{const dir=folderId($('dl2').value.trim());if(!dir)throw new DErr('Link thư mục chưa đúng.');const c={...drv,dir};c.name=(await dCall('ping',{},c)).name;drv=c;await put('set','drive',{...c});$('dl2').value='';await dList()});
+$('dR').onclick=async()=>{drv=null;await del('set','drive');dKey=await get('set','dkey')||newKey();dUI();dMsg('Đã ngắt trên máy này. Muốn tắt hẳn, vào Apps Script huỷ bản triển khai.')};
+$('xg').onclick=async()=>{if(!drv){$('expD').close();return openDrive()}const f=built?.pdf;if(!f)return;if(f.size>DMAX)return void($('xi').textContent='PDF lớn hơn 35 MB. Hãy chọn chất lượng Gọn nhẹ rồi thử lại.');const n=fname()+'.pdf',b=$('xg');b.disabled=true;$('xi').textContent=`Đang tải lên thư mục ${drv.name}…`;try{const r=await dCall('put',{name:n,type:'application/pdf',data:await b64(f)});$('xi').textContent=`Đã lưu “${r.name}” vào thư mục ${drv.name} trên Drive.`}catch(e){if(!(e instanceof DErr))console.error(e);$('xi').textContent=e instanceof DErr?e.message:'Chưa tải lên được, hãy thử lại.'}finally{b.disabled=!built}};
 $('xp').onclick=()=>built&&give(built.pdf,fname()+'.pdf');$('xj').onclick=()=>built&&give(built.jpg,fname()+`-trang-${pi+1}.jpg`);
 $('help').onclick=()=>$('helpD').showModal();$('hX').onclick=()=>$('helpD').close();
 
@@ -824,7 +924,7 @@ async function sampleDoc(){const s=samplePhoto(),r=detect(s),c=mk(420,420),x=c.g
 
 /* ---------- khởi động ---------- */
 async function start(st){idb=await openDB();try{await Promise.race([Promise.all([document.fonts.load('500 20px "Be Vietnam Pro"','Báo giá'),document.fonts.load('700 20px "Be Vietnam Pro"','Báo giá')]),new Promise(r=>setTimeout(r,2500))])}catch{}
-  brand={...brand,...await get('set','brand')};if(idb)docs=await tx('docs','readonly',o=>o.getAll()).catch(()=>[]);
+  brand={...brand,...await get('set','brand')};drv=await get('set','drive')||null;dirH=window.showDirectoryPicker&&await get('set','dir')||null;if(inClaude)$('drv').hidden=true;if(idb)docs=await tx('docs','readonly',o=>o.getAll()).catch(()=>[]);
   await Promise.all([...brand.logos,...brand.signs].map(a=>asset(a).catch(()=>0)));
   if(!docs.length&&!await get('set','seen')){try{await sampleDoc()}catch(e){console.error(e)}}
   if(!doc)home();const d=docs.find(o=>o.id===st?.d);if(d)await openDoc(d,st.p);else if(doc)home();

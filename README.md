@@ -1,6 +1,6 @@
 # Scan tài liệu
 
-Ứng dụng web scan tài liệu cho iPhone. Mọi xử lý chạy trên máy, tài liệu không gửi lên máy chủ.
+Ứng dụng web scan tài liệu cho iPhone. Mọi xử lý chạy trên máy, tài liệu không gửi lên máy chủ, trừ khi bạn tự nối một thư mục Google Drive.
 
 Mở bằng Safari, bấm Chia sẻ, chọn Thêm vào MH chính.
 
